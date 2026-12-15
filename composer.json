@@ -1,0 +1,17 @@
+{
+    "name": "graupl/icons",
+    "description": "A plugin for Graupl that provides bare-minimum icon components.",
+    "type": "library",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Nick Milton",
+            "email": "nick@ndjm.ca"
+        }
+    ],
+    "prefer-stable": true,
+    "minimum-stability": "dev",
+    "require": {
+        "graupl/core": "*"
+    }
+}
