@@ -1,9 +1,7 @@
 // @graupl/icons icon mixins.
 
-@use "defaults";
 @use "pkg:@graupl/core/src/defaults" as root-defaults;
 @use "pkg:@graupl/core/src/mixins/state";
-@use "pkg:@graupl/core/src/mixins/theme";
 @use "sass:map";
 @use "variables" as *;
 
@@ -42,25 +40,28 @@ $-targets: (
 
 /// Mixin to apply theme styles for icons.
 @mixin apply-theme($target: "self") {
-  @if root-defaults.$themeable-components and defaults.$themeable {
-    @include theme.generate-modifiers(
-      defaults.$icon-theme-map,
-      defaults.$icon-theme-selector-base,
-      defaults.$icon-theme-selector-prefix,
-      "icon-"
-    );
-  }
-
   #{map.get($-targets, $target)} {
     background-color: $icon-color;
+  }
+
+  // Match the state on the element before targeting its pseudo-element.
+  @each $state, $color in $icon-color-states {
+    @include state.state($state) {
+      #{map.get($-targets, $target)} {
+        background-color: $color;
+      }
+    }
   }
 }
 
 /// Mixin to bind icon colors to a component.
 ///
+/// @deprecated Icons use currentColor by default.
 /// @param {CustomProperty} $color  - The default color prop for the icon.
 /// @param {Map}            $states - A map of states and color props for the icon.
 @mixin bind($color, $states) {
+  @warn "Graupl Icons' bind() mixin is deprecated. Icons use currentColor by default. Set --#{root-defaults.$prefix}icon-color to override it.";
+
   --#{root-defaults.$prefix}icon-color: #{$color};
 
   @include state.generate-modifiers(
