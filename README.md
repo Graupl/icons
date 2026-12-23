@@ -9,7 +9,7 @@ Graupl Icons provides styles for icons in [Graupl](https://github.com/Graupl/gra
 
 ## Usage
 
-Install the beta with `npm install @graupl/icons@beta`. To use the Sass entry point, enable Sass's Node package importer and add:
+Install the beta with `npm install @graupl/icons`. To use the Sass entry point, enable Sass's Node package importer and add:
 
 ```scss
 @use "pkg:@graupl/icons";
